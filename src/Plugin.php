@@ -13,6 +13,7 @@ use b10k\componentmap\services\CraftStructure;
 use b10k\componentmap\services\MapService;
 use b10k\componentmap\services\Reports;
 use Craft;
+use CraftCms\Cms\Cms;
 use craft\base\Model;
 use craft\base\Plugin as BasePlugin;
 use yii\base\Event;
@@ -73,7 +74,7 @@ class Plugin extends BasePlugin
     {
         try {
             return self::getInstance()->getSettings()->mcp
-                && Craft::$app->getConfig()->getGeneral()->allowAdminChanges;
+                && Cms::config()->allowAdminChanges;
         } catch (\Throwable) {
             return false;
         }
